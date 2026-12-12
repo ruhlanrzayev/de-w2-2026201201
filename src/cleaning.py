@@ -21,8 +21,13 @@ def clean_orders(o):
     dup = o.duplicated().sum()
     o = o.drop_duplicates()
     log("orders: tam dublikat sil", n, len(o), dup, "eyni sifaris 2 defe yazilib")
-    return o
     evvel = o["status"].copy()
     o["status"] = o["status"].str.lower()
     log("orders: status kicik herf", len(o), len(o), (evvel != o["status"]).sum(),
         "Completed ve completed ayri sayilirdi")
+    n = len(o)
+    bos = o["amount"].isna().sum()
+    o = o[o["amount"].notna()]
+    log("orders: amount bos (N/A) sil", n, len(o), bos, "mebleg yoxdur, doldurmaq uydurmaq olardi")
+    return o
+        
