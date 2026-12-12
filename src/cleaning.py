@@ -2,6 +2,7 @@ import csv
 import pandas as pd
 
 LAST_DATE = pd.Timestamp("2026-12-31")
+OUTLIER_LIMIT = 1000
 
 ID = "2026201201"
 LOG = []
@@ -41,5 +42,10 @@ def clean_orders(o):
     gel = (o["order_date"] > LAST_DATE).sum()
     o = o[o["order_date"] <= LAST_DATE]
     log("orders: 2026-dan sonraki tarix sil", n, len(o), gel, "data ili 2026, 15.03.2027 mumkun deyil")
+    n = len(o)
+    out = (o["amount"] > OUTLIER_LIMIT).sum()
+    o = o[o["amount"] <= OUTLIER_LIMIT]
+    log(f"orders: amount > {OUTLIER_LIMIT} outlier sil", n, len(o), out,
+        "normal mebleg ~1-500, bunlar x500 sehvidir")
     return o
         
