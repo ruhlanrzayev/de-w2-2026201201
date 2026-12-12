@@ -1,0 +1,11 @@
+addim,evvel_setir,sonra_setir,tesir_eden_setir,sebeb
+customers: tam dublikat sil,2226,2201,25,eyni musteri 2 defe yazilib
+customers: seher adlarini standartlasdir,2201,2201,1372,11 yazilis -> 4 seher
+customers: telefonu +994XXXXXXXXX formatina sal,2201,2201,2201,3 ferqli format
+orders: tam dublikat sil,61553,61201,352,eyni sifaris 2 defe yazilib
+orders: status kicik herf,61201,61201,15230,Completed ve completed ayri sayilirdi
+orders: amount bos (N/A) sil,61201,60993,208,"mebleg yoxdur, doldurmaq uydurmaq olardi"
+orders: menfi amount sil,60993,60712,281,sifaris meblegi menfi ola bilmez
+orders: 2026-dan sonraki tarix sil,60712,60597,115,"data ili 2026, 15.03.2027 mumkun deyil"
+orders: amount > 1000 outlier sil,60597,60469,128,"normal mebleg ~1-500, bunlar x500 sehvidir"
+join: musterisi olmayan sifaris ayir,60469,59705,764,"orphan_orders.csv-ye yazildi, analitikadan cixarildi"
