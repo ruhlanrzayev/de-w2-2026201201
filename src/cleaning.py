@@ -1,0 +1,24 @@
+import csv
+import pandas as pd
+
+ID = "2026201201"
+LOG = []
+
+
+def log(addim, evvel, sonra, tesir, sebeb):
+    LOG.append([addim, evvel, sonra, tesir, sebeb])
+
+
+def save_log():
+    with open("cleaning_log.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["addim", "evvel_setir", "sonra_setir", "tesir_eden_setir", "sebeb"])
+        w.writerows(LOG)
+
+
+def clean_orders(o):
+    n = len(o)
+    dup = o.duplicated().sum()
+    o = o.drop_duplicates()
+    log("orders: tam dublikat sil", n, len(o), dup, "eyni sifaris 2 defe yazilib")
+    return o
