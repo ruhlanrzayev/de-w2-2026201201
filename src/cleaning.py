@@ -1,6 +1,8 @@
 import csv
 import pandas as pd
 
+LAST_DATE = pd.Timestamp("2026-12-31")
+
 ID = "2026201201"
 LOG = []
 
@@ -33,5 +35,11 @@ def clean_orders(o):
     neg = (o["amount"] < 0).sum()
     o = o[o["amount"] > 0]
     log("orders: menfi amount sil", n, len(o), neg, "sifaris meblegi menfi ola bilmez")
+    o = o.copy()
+    o["order_date"] = pd.to_datetime(o["order_date"], format="%d.%m.%Y")
+    n = len(o)
+    gel = (o["order_date"] > LAST_DATE).sum()
+    o = o[o["order_date"] <= LAST_DATE]
+    log("orders: 2026-dan sonraki tarix sil", n, len(o), gel, "data ili 2026, 15.03.2027 mumkun deyil")
     return o
         
