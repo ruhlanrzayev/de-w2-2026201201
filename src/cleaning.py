@@ -29,5 +29,9 @@ def clean_orders(o):
     bos = o["amount"].isna().sum()
     o = o[o["amount"].notna()]
     log("orders: amount bos (N/A) sil", n, len(o), bos, "mebleg yoxdur, doldurmaq uydurmaq olardi")
+    n = len(o)
+    neg = (o["amount"] < 0).sum()
+    o = o[o["amount"] > 0]
+    log("orders: menfi amount sil", n, len(o), neg, "sifaris meblegi menfi ola bilmez")
     return o
         
