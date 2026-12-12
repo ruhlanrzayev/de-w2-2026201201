@@ -7,6 +7,32 @@ OUTLIER_LIMIT = 1000
 ID = "2026201201"
 LOG = []
 
+CITY_MAP = {
+    "baki": "Bakı", "baku": "Bakı", "bakı": "Bakı",
+    "gence": "Gəncə", "ganja": "Gəncə", "gəncə": "Gəncə",
+    "sumqayıt": "Sumqayıt", "sumgait": "Sumqayıt",
+    "lənkəran": "Lənkəran", "lankaran": "Lənkəran",
+}
+
+
+def clean_customers(cust):
+    n = len(cust)
+    dup = cust.duplicated().sum()
+    cust = cust.drop_duplicates()
+    log("customers: tam dublikat sil", n, len(cust), dup, "eyni musteri 2 defe yazilib")
+
+    evvel = cust["city"].copy()
+    cust["city"] = cust["city"].str.strip().str.lower().map(CITY_MAP)
+    log("customers: seher adlarini standartlasdir", len(cust), len(cust),
+        (evvel != cust["city"]).sum(), "11 yazilis -> 4 seher")
+
+    evvel = cust["phone"].copy()
+    digits = cust["phone"].str.replace(r"\D", "", regex=True)
+    cust["phone"] = "+994" + digits.str[-9:]
+    log("customers: telefonu +994XXXXXXXXX formatina sal", len(cust), len(cust),
+        (evvel != cust["phone"]).sum(), "3 ferqli format")
+    return cust
+
 
 def log(addim, evvel, sonra, tesir, sebeb):
     LOG.append([addim, evvel, sonra, tesir, sebeb])
